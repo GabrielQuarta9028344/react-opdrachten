@@ -1,11 +1,21 @@
 import './App.css'
+import BookList from '../Components/BookList.jsx'
+import Header from '../Components/Header.jsx'
+import Layout from '../Components/Layout.jsx'
 
 function App() {
-
   return (
-    <>
-      <h1>Opdracht 1 - Books</h1>
-    </>
+    <Layout>
+      <Header />
+      <section className="intro">
+        <p className="eyebrow">Jouw volgende favoriete verhaal</p>
+        <h1>Boeken die je bijblijven.</h1>
+        <p className="intro-copy">
+          Ontdek drie geliefde bestsellers en houd bij hoe vaak je ze hebt gelezen.
+        </p>
+      </section>
+      <BookList />
+    </Layout>
   )
 }
 
