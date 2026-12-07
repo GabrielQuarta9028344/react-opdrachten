@@ -1,22 +1,24 @@
+// src/App.jsx - Finale versie
+import { BrowserRouter, Route, Routes } from 'react-router';
+import Navigation from './pages/Navigation';
+import Home from './pages/Home';
+import About from './pages/About';
+import NoPage from './pages/NoPage';
+import Contact from './pages/Contact';
 import './App.css'
-import BookList from '../Components/BookList.jsx'
-import Header from '../Components/Header.jsx'
-import Layout from '../Components/Layout.jsx'
-
 function App() {
   return (
-    <Layout>
-      <Header />
-      <section className="intro">
-        <p className="eyebrow">Jouw volgende favoriete verhaal</p>
-        <h1>Boeken die je bijblijven.</h1>
-        <p className="intro-copy">
-          Ontdek drie geliefde bestsellers en houd bij hoe vaak je ze hebt gelezen.
-        </p>
-      </section>
-      <BookList />
-    </Layout>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigation />}>
+          <Route index element={<Home />} />
+          <Route path="about" element={<About />} />
+          <Route path="*" element={<NoPage />} />
+           <Route path="contact" element={<Contact />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
